@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مَدار | تحدي القرارات المهنية</title>
+<style>
+:root{--navy:#102d46;--navy2:#16425c;--teal:#087e80;--teal-l:#e6f4f2;--amber:#c6913f;--amber-l:#fff4e2;--red:#b64b4b;--red-l:#ffeded;--ink:#16334b;--body:#3b566a;--muted:#5d7586;--line:#d6e2e8;--bg:#eef3f6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Segoe UI",Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,p{margin-top:0}h1{font-size:32px;line-height:1.35;margin-bottom:10px}h2{font-size:23px;line-height:1.4;margin-bottom:10px}h3{font-size:18px;line-height:1.45;margin-bottom:6px}
+p{margin-bottom:10px}
+button,input{font:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(16px,5%);display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:3px solid var(--teal);box-shadow:0 3px 12px #102d4622}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:52px;height:52px;flex-shrink:0}
+.word{display:flex;flex-direction:column;align-items:center;line-height:1.05;gap:4px}.word strong{font-size:27px;font-weight:800}.word span{font:700 10px/1 Arial,sans-serif;letter-spacing:.24em;color:#bde8df}
+.hcourse{text-align:left;display:flex;flex-direction:column}.hcourse strong{font-size:15px}.hcourse small{font-size:12px;color:#b9d8de}
+.hbal{background:#ffffff18;border:1px solid #ffffff33;border-radius:12px;padding:4px 12px;font-size:14px;white-space:nowrap}.hbal b{font-size:20px;color:#efc574}
+main{max-width:1120px;margin:22px auto;padding:0 16px}
+.hero{background:linear-gradient(115deg,var(--navy) 5%,var(--navy2) 60%,var(--teal));color:#fff;padding:30px;border-radius:20px;margin-bottom:16px}
+.hero p{max-width:860px;color:#e3f0f2}.eyebrow{font-size:13px;font-weight:700;color:#bde8df;letter-spacing:.04em;margin-bottom:6px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;margin:14px 0;box-shadow:0 4px 14px #1236530b}
+.tag{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.muted{color:var(--muted);font-size:15px}
+.note{border-right:5px solid var(--teal);padding:12px 16px;background:var(--teal-l);border-radius:10px;margin:12px 0}
+.note.warn{border-color:var(--amber);background:var(--amber-l)}.note.bad{border-color:var(--red);background:var(--red-l)}
+.btn{border:1px solid #bed0d8;background:#fff;color:var(--ink);border-radius:10px;padding:11px 18px;cursor:pointer;margin:4px 0 4px 6px}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.btn.ghost{background:transparent;color:var(--muted);border-color:transparent;text-decoration:underline}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d1a650;outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+input[type=text]{width:100%;padding:12px;border:1px solid #9db6c5;border-radius:10px;background:#fff;color:var(--ink)}
+label.lbl{display:block;font-weight:700;margin:12px 0 6px}
+/* story */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.person{display:flex;gap:10px;align-items:center;background:#f5f8fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#efc574;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.person b{display:block;line-height:1.4}.person span{font-size:14px;color:var(--muted);line-height:1.5}
+.dept{background:#f5f8fa;padding:14px;border-radius:12px;border-top:4px solid var(--teal)}.dept:nth-child(2){border-color:var(--amber)}.dept:nth-child(3){border-color:#365c87}
+.term{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.term:first-of-type{border-top:0}.term b{color:var(--navy)}
+.role{border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8fbfc}
+.role .k{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:8px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fbfc;display:flex;flex-direction:column;gap:6px}
+.steps>div>i{font-style:normal;display:grid;place-items:center;background:var(--navy);color:#fff;width:32px;height:32px;border-radius:50%;font-weight:700}
+.steps span{font-size:15px;color:var(--body);line-height:1.6}
+/* points */
+.start100{display:flex;align-items:center;gap:18px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;margin:10px 0 16px}
+.start100>b{font-size:44px;color:#efc574;line-height:1}.start100 p{margin:0;color:#e3f0f2}
+.ptable{width:100%;border-collapse:separate;border-spacing:0 8px}
+.ptable td{background:#f8fafb;padding:12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ptable td:first-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0;width:120px;text-align:center;font-weight:800;font-size:22px;direction:ltr}
+.ptable td:last-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+.ptable .z td:first-child{color:var(--teal)}.ptable .m td:first-child{color:var(--amber)}.ptable .h td:first-child{color:var(--red)}
+.ptable .h td{background:var(--red-l)}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ex>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.ex .eq{font-size:20px;font-weight:800;direction:ltr;text-align:right;color:var(--ink);margin:6px 0}
+.ex .eq em{font-style:normal;color:var(--teal)}
+/* meter */
+.meter{background:#fff;border:1px solid #c8dde1;border-radius:16px;padding:14px 18px;margin:12px 0}
+.m-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.m-lab{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.m-num{font-size:34px;color:var(--teal);line-height:1}.m-num small{font-size:16px;color:var(--muted)}
+.m-facts{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.m-facts b{color:var(--ink)}
+.m-bar{height:14px;background:#dce7ec;border-radius:20px;overflow:hidden;margin-top:10px}.m-bar span{display:block;height:100%;background:var(--teal)}
+.m-bar.mid span{background:#d49b36}.m-bar.low span{background:var(--red)}
+.progress{height:9px;background:#dce7ec;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--teal)}
+/* station */
+.timeline{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.timeline span{padding:6px 12px;background:#e2ebf1;border-radius:8px;font-size:14px}
+.timeline .cur{background:var(--teal);color:#fff;font-weight:700}.timeline .ok{background:#d3ece8}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stepper div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.stepper div i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#dce7ec;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.stepper .on{border-color:var(--teal);color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--teal)}.stepper .on i{background:var(--teal);color:#fff}
+.stepper .done{color:var(--teal)}.stepper .done i{background:#cfe9e5;color:var(--teal)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.chips span{background:var(--amber-l);border:1px solid #ecd2a5;color:#7a5418;border-radius:20px;padding:2px 12px;font-size:14px}
+.doc{border:1px solid var(--line);background:#f8fafb;border-radius:12px;margin:10px 0}
+.doc summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.doc summary::-webkit-details-marker{display:none}
+.doc .dt{font-size:12px;font-weight:700;background:#e2ebf1;color:var(--navy);border-radius:6px;padding:2px 8px}
+.doc .st{margin-inline-start:auto;font-size:13px;color:var(--teal);font-weight:700}
+.doc .st::before{content:'افتح المستند'}.doc[open] .st::before{content:'إخفاء'}.doc.seen:not([open]) .st::before{content:'تمت القراءة ✓'}
+.doc.seen{border-right:4px solid var(--teal)}.doc[open]{border-color:var(--teal);background:#fff}
+.dbody{padding:0 14px 14px}
+.mail dl{margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}.mail dl div{display:flex;gap:8px;font-size:15px}.mail dt{color:var(--muted);min-width:64px}.mail dd{margin:0;font-weight:700}
+.mail p,.dnote{white-space:pre-line;margin:0;line-height:1.85}
+.chat{display:flex;flex-direction:column;gap:8px}.msg{max-width:88%;background:#e9f1f5;border-radius:14px 14px 14px 4px;padding:8px 12px}
+.msg.me{align-self:flex-end;background:var(--teal-l);border-radius:14px 14px 4px 14px}.msg b{display:block;font-size:13px;color:var(--muted)}
+.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.files li{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.files .fi{width:34px;height:42px;border-radius:6px;background:var(--navy);color:#efc574;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
+.files b{display:block}.files span{font-size:15px;color:var(--body)}
+.rec{width:100%;border-collapse:collapse;font-size:15px}.rec th,.rec td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}.rec th{color:var(--muted);width:38%;font-weight:700}
+.panel{border-top:5px solid var(--teal);min-width:0}
+.stake{font-size:14px;color:#7a5418;background:var(--amber-l);border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.choices{display:grid;gap:9px;margin:10px 0}
+.choices label{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #ccdce4;border-radius:10px;background:#f9fbfc;cursor:pointer;line-height:1.7}
+.choices input{accent-color:var(--teal);margin-top:7px;flex-shrink:0;width:18px;height:18px}
+.choices label:has(input:checked){background:var(--teal-l);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.choices label:has(input:disabled){cursor:not-allowed;opacity:.6}
+.lock{font-size:15px;color:#7a5418;background:var(--amber-l);border-radius:8px;padding:8px 12px}
+.picked{background:#eef4f7;border-radius:10px;padding:10px 12px;margin:8px 0}
+.reply{background:#e9f1f5;border-radius:14px 14px 14px 4px;padding:10px 14px;margin:10px 0}
+.err{color:var(--red);font-weight:700;min-height:1.5em}
+/* feedback */
+.calc{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:14px 0;direction:rtl}
+.calc>div{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fafb;text-align:center}
+.calc strong{display:block;font-size:30px;direction:ltr;line-height:1.2}.calc span{font-size:14px;color:var(--muted)}
+.calc .minus strong{color:var(--red)}.calc .zero strong{color:var(--teal)}.calc .after{background:var(--teal-l);border-color:var(--teal)}.calc .after strong{color:var(--teal)}
+.calc .op{flex:0;min-width:0;border:0;background:none;display:grid;place-items:center;font-size:24px;color:var(--muted);padding:0}
+.lossbar{height:16px;border-radius:20px;background:#dce7ec;overflow:hidden;display:flex;margin:6px 0}
+.lossbar .keep{background:var(--teal)}.lossbar .lose{background:repeating-linear-gradient(45deg,#e6a4a4,#e6a4a4 6px,#f3c9c9 6px,#f3c9c9 12px)}
+.debrief{display:grid;gap:10px}.debrief>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.debrief h3{display:flex;gap:8px;align-items:center}.debrief h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px}
+.ok-t{color:var(--teal);font-weight:700}.no-t{color:var(--red);font-weight:700}
+.log{border-top:1px solid var(--line);padding:14px 0}.pill{display:inline-block;background:#e2ebf1;border-radius:6px;padding:1px 10px;font-size:13px;font-weight:700}
+.award{display:flex;align-items:center;gap:18px}.medal{display:grid;place-items:center;border:4px solid #f4d18a;background:#bc8c34;color:#fff;border-radius:50%;width:78px;height:78px;font-size:40px;flex-shrink:0}
+.skill{padding:12px 0;border-top:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:760px){body{font-size:16px}h1{font-size:25px}.grid,.grid3,.ex{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.card{padding:18px}.hcourse{display:none}.mark{width:42px;height:42px}.word strong{font-size:22px}.stepper{grid-template-columns:1fr}.term{grid-template-columns:1fr;gap:2px}.calc .op{display:none}}
+@media print{header,footer,.btn{display:none}.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+select{font:inherit;width:100%;padding:13px 12px;border:1px solid #9db6c5;border-radius:10px;color:var(--ink);background:#fff;min-height:50px;direction:rtl}
+select:focus-visible{outline:3px solid #d1a650;outline-offset:2px}select:disabled{opacity:.55}
+.selected-preview{min-height:50px;padding:12px;background:#f4f8fa;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.intro-nav{display:flex;gap:8px;margin:12px 0}.intro-nav span{flex:1;text-align:center;padding:8px;border-radius:8px;background:#e2ebf1;font-size:14px}.intro-nav .on{background:var(--teal);color:white;font-weight:bold}
+.welcome-short{max-width:760px;margin:24px auto}.print-log .log{break-inside:avoid}.report-top{scroll-margin-top:100px}
+@media(max-width:760px){select{font-size:16px}.intro-nav span{font-size:12px;padding:6px}.hbal{padding:4px 8px}.calc>div{min-width:100px}.steps{grid-template-columns:1fr 1fr}}
+
+.option-texts{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.option-texts li{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);background:#f8fafb;border-radius:10px;padding:11px;overflow-wrap:anywhere}.option-texts li b{flex:0 0 26px;height:26px;border-radius:50%;background:#e2ebf1;display:grid;place-items:center;font-size:14px}.option-texts li.chosen{border-color:var(--teal);background:var(--teal-l)}.practice-tag{background:var(--teal-l);color:var(--teal);padding:8px 14px;border-radius:10px;font-weight:bold;margin:10px 0}.practice-card{border-top:4px solid var(--teal)}@media(max-width:760px){.option-texts li{padding:9px;gap:8px}}@media print{.practice-only{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand" aria-label="شركة مدار MADAR"><svg class="mark" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><rect x="1" y="1" width="78" height="78" rx="19" fill="#102d46" stroke="#426a7b" stroke-width="1.5"/><ellipse cx="40" cy="40" rx="32" ry="18" transform="rotate(-36 40 40)" fill="none" stroke="#5fd4c4" stroke-width="2.8"/><ellipse cx="40" cy="40" rx="32" ry="18" transform="rotate(36 40 40)" fill="none" stroke="#5fd4c4" stroke-opacity=".42" stroke-width="2"/><path d="M25 51V29L40 45L55 29V51" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="64.3" cy="21.7" r="5.2" fill="#efc574" stroke="#102d46" stroke-width="2"/></svg><div class="word"><strong>مَدار</strong><span lang="en" dir="ltr">MADAR</span></div></div>
+ <div class="hcourse"><strong>الاستماع أولًا</strong><small>محاكاة تحدي القرارات المهنية</small></div>
+ <div class="hbal" id="hbal" hidden>رصيدك <b id="hbalN">100</b>/100</div>
+</header>
+<main id="app"></main>
+<footer>مدار شركة افتراضية لأغراض التدريب فقط • الاستماع أولًا • R11.3</footer>
+<script>
+const DAYS=[
+{
+ title:'مهمة التسليم',
+ sub:'اليوم الأول • 4 محطات',
+ role:'منسق اجتماعات في فريق تنسيق المشاريع',
+ hook:'رسالة من سطر واحد… وملفا عرض في المجلد. أيهما المطلوب؟',
+ story:'صباح الأحد في مدار. لديك ملخص مطلوب لفريق المبيعات لم تنتهِ منه بعد. تصلك رسالة قصيرة من منى، منسقة المشروع: «جهّز العرض لاجتماع الغد». تفتح مجلد المشروع فتجد عرضين: عرض يتضمن مقترحات المشروع الجديد للعميل، وعرض يتضمن أمثلة من مشاريع سابقة لمناقشتها داخل الفريق. لم تحدد منى العرض المقصود أو الحاضرين أو موعد تسليم العرض.',
+ problem:'التكليف ناقص: لا تعرف أي عرض مطلوب، ولا لمن، ولا متى. ولديك مهمة أخرى لم تنتهِ.',
+ mission:'افهم المطلوب قبل أن تبدأ، واسأل السؤال الصحيح، ورتّب أولوياتك دون وعد لا تضمنه، ولا تغلق المهمة قبل أن تتأكد من حالتها.',
+ risk:'إذا تسرعت، فقد تجهز العرض الخطأ، أو تغير ترتيب عملك دون موافقة من يملك القرار.',
+ files:['رسالة منى','مجلد المشروع','دعوة الاجتماع','رسالة طارق','محادثات المتابعة'],
+ cast:[['منى','منسقة المشروع، صاحبة التكليف'],['طارق','زميل في المبيعات، ينتظر ملخصًا منك'],['مديرتك المباشرة','تحدد أولويات العمل في الفريق']],
+ stations:[
+ {title:'فهم التكليف',place:'بريدك الإلكتروني',who:'منى، منسقة المشروع',
+  situation:'وصلتك رسالة من منى تطلب «العرض» لاجتماع الغد. في مجلد المشروع عرضان مختلفان، ولا تعرف أيهما تقصد.',
+  chips:['المطلوب غير محدد','الاجتماع غدًا'],
+  docs:[
+   {t:'email',title:'رسالة منى',meta:[['من','منى – منسقة المشروع'],['إلى','أنت'],['الموضوع','اجتماع الغد']],body:'صباح الخير،\nمن فضلك جهّز العرض لاجتماع الغد.\nشكرًا.'},
+   {t:'folder',title:'مجلد المشروع',items:[['عرض المقترحات – للعميل','مقترحاتنا للمشروع الجديد. سنقدمه للعميل ليختار منها.'],['عرض المشاريع السابقة – للفريق','أمثلة من 6 مشاريع نفذناها سابقًا. للنقاش داخل الفريق فقط.']]},
+   {t:'record',title:'دعوة الاجتماع',rows:[['العنوان','اجتماع المشروع الجديد'],['الموعد','غدًا، الساعة 11 صباحًا'],['الحضور','لا تظهر قائمة الحضور في الدعوة']]}
+  ],
+  q:'ما أول خطوة تقوم بها قبل أن تبدأ العمل على أي عرض؟',
+  opts:[
+   {t:'أراجع العرضين معًا، وأجهز الأجزاء المشتركة بينهما حتى تتضح الصورة.',s:1,fb:'استغللت الوقت، لكنك ما زلت لا تعرف العرض المطلوب. قد تبذل جهدًا في أجزاء لا يحتاجها الاجتماع.'},
+   {t:'أحدد ما أعرفه وما ينقصني من معلومات، ثم أسأل منى عن الناقص.',s:2,fb:'بدأت بالوقائع: الرسالة لم تحدد العرض ولا الحضور. وهذا بالضبط ما تحتاج معرفته قبل أن تبدأ.'},
+   {t:'أبدأ بعرض العميل فورًا؛ فالاجتماع غدًا والوقت لا يسمح بالانتظار.',s:0,fb:'ضيق الوقت لا يخبرك بمن سيحضر الاجتماع. لو كان الاجتماع داخليًا، فستكون جهزت العرض الخطأ.'}
+  ],
+  fq:'بحسب المستندات، ما المعلومة الناقصة التي تحسم اختيار العرض؟',
+  fopts:['موعد الاجتماع ومكان انعقاده بالتحديد.','أي العرضين عُدّل آخر مرة في المجلد.','من سيحضر الاجتماع، وما الهدف منه.'],fkey:2,
+  fwhy:'موعد الاجتماع معروف من الدعوة، وتاريخ تعديل الملف لا يحدد الهدف. ما يحسم الاختيار هو الجمهور والغرض.',
+  tip:'قبل أن تبدأ، افصل بين ما تعرفه وما لا تعرفه، واسأل عن الناقص.'},
+
+ {title:'الاستماع والتحقق',place:'محادثة العمل',who:'منى، منسقة المشروع',
+  situation:'منى في اجتماع الآن، وسترد برسالة قصيرة. اختر سؤالًا واحدًا يوضح المطلوب.',
+  chips:['سؤال واحد فقط','موعد التسليم غير معروف'],
+  docs:[
+   {t:'chat',title:'محادثة مع منى',msgs:[['منى','أنا في اجتماع الآن. أرسل سؤالك وسأرد عليك أول ما أخرج.']]},
+   {t:'folder',title:'مجلد المشروع (تذكير)',items:[['عرض المقترحات – للعميل','مقترحات المشروع الجديد لنقدمها للعميل.'],['عرض المشاريع السابقة – للفريق','أمثلة من مشاريع سابقة للنقاش الداخلي.']]},
+   {t:'note',title:'ملاحظة في مفكرتك',body:'منى لم تذكر متى تحتاج العرض قبل الاجتماع.'}
+  ],
+  q:'أي سؤال ترسله لمنى؟',
+  opts:[
+   {t:'هل أبدأ بعرض العميل، ثم أعدّل عليه لو احتجتِ غيره؟',s:1,fb:'سؤالك يقترح إجابة جاهزة. وقد لا تحصل على توضيح مستقل لهدف الاجتماع.'},
+   {t:'هل أرسل العرضين للحضور، وكل واحد يختار ما يناسبه؟',s:0,fb:'سؤالك ينقل مسؤولية فهم التكليف إلى الحضور، وقد تصلهم مواد لا تخصهم.'},
+   {t:'هل الاجتماع للعرض على العميل، أم للنقاش داخل الفريق؟',s:2,fb:'سؤال محايد ومحدد: يسأل عن الهدف والجمهور دون أن يميل إلى عرض بعينه.'}
+  ],
+  reply:'الاجتماع داخلي للفريق فقط. نريد أن نراجع أمثلة المشاريع التي نفذناها سابقًا.',
+  fq:'وصلك رد منى. أي رد منك يؤكد فهمك ويكمل المعلومة الناقصة؟',
+  fopts:['حسنًا، سأجهز عرض الفريق وأرسله لكِ قبل الاجتماع غدًا.','فهمت: المطلوب عرض الفريق للنقاش الداخلي. متى تحتاجينه؟','سأجمع أمثلة المشاريع السابقة وأرسلها فور الانتهاء منها.'],fkey:1,
+  fwhy:'الرد الصحيح يعيد ما فهمته بكلماتك لتتأكد منه، ثم يسأل عن الموعد الذي لم يُذكر. الرد الأول يحدد موعدًا دون اتفاق، والثالث لا يستوضح متى تحتاج منى العرض.',
+  tip:'أعد صياغة ما فهمته، ثم اسأل عن المعلومة التي لا تزال ناقصة.'},
+
+ {title:'ترتيب الأولويات',place:'مكتبك',who:'أنت ومهامك',
+  situation:'مستجد: طلبت منى تسليم العرض اليوم قبل الساعة الخامسة لتراجعه قبل الاجتماع. لكن ملخص طارق مطلوب اليوم أيضًا، والوقت المتاح لا يكفي المهمتين، ولم يحدد أحد أيهما أهم.',
+  chips:['مهمتان والوقت يكفي واحدة','الأولوية غير محسومة'],
+  docs:[
+   {t:'chat',title:'رد منى',msgs:[['منى','المطلوب عرض الفريق، فالاجتماع داخلي. أحتاجه اليوم قبل الساعة 5 من فضلك، لأراجعه قبل الاجتماع.']]},
+   {t:'email',title:'رسالة طارق (أمس)',meta:[['من','طارق – فريق المبيعات'],['إلى','أنت'],['الموضوع','ملخص العميل']],body:'أحتاج الملخص اليوم إن أمكن.'},
+   {t:'record',title:'قائمة مهامي اليوم',rows:[['ملخص طارق','مطلوب اليوم • يحتاج نحو 3 ساعات'],['عرض الفريق لمنى','مطلوب قبل الساعة 5 • يحتاج نحو 3 ساعات'],['الوقت المتاح اليوم','نحو 4 ساعات']]},
+   {t:'note',title:'من يحدد الأولوية؟',body:'مديرتك المباشرة هي التي تحدد أولويات العمل في الفريق، ولا تعرف حتى الآن أن عندك مهمتين في الوقت نفسه.'}
+  ],
+  q:'كيف ترد على منى دون أن تعدها بشيء لست متأكدًا منه؟',
+  opts:[
+   {t:'أوضح أن لدي مهمة قائمة، وأطلب تحديد الأولوية قبل أن أؤكد الموعد.',s:2,fb:'كنت صريحًا بشأن التزامك الحالي، ولم تعد بموعد قبل أن تُحسم الأولوية.'},
+   {t:'أبدأ بعرض منى، وأبلغ طارق أن ملخصه سيتأخر إلى الغد.',s:0,fb:'غيرت ترتيب العمل وحدك، دون موافقة من يملك قرار الأولوية.'},
+   {t:'أقسم وقتي بين المهمتين، وأرسل لكل منهما موعدًا تقديريًا للتسليم.',s:1,fb:'حاولت تنظيم وقتك، لكن الموعدين قد لا يتحققان، ولم ترجع لمن يحدد الأولوية.'}
+  ],
+  fq:'أي رسالة لمديرتك تعرض التعارض بوضوح وتطلب حسمه؟',
+  fopts:['الوقت لا يكفي ملخص طارق وعرض منى معًا اليوم. بأيهما أبدأ؟','سأنهي ملخص طارق أولًا، ثم أبدأ عرض منى إن تبقى لدي وقت.','أرجو أن تطلبي من طارق تأجيل ملخصه حتى أبدأ عرض منى.'],fkey:0,
+  fwhy:'الرسالة الصحيحة تعرض المهمتين وحدود الوقت، وتترك القرار لصاحبته. الرسالة الثانية تحدد الأولوية دون الرجوع إليها، والثالثة تقترح تأجيل مهمة طارق قبل عرض التعارض كاملًا.',
+  tip:'اعرض المهمتين والوقت المتاح، واطلب حسم الأولوية من صاحبة القرار قبل أن تعد بموعد.'},
+
+ {title:'إغلاق حلقة التواصل',place:'محادثة العمل',who:'منى، منسقة المشروع',
+  situation:'مستجد: حددت مديرتك عرض منى أولوية، وأبلغت طارق بتغيير ترتيب العمل. جهزت العرض وأرسلته، وبعد ساعة ردت منى بكلمة واحدة: «وصلني».',
+  chips:['الاستلام مؤكد','المراجعة والاعتماد غير مؤكدين'],
+  docs:[
+   {t:'chat',title:'محادثة مع منى',msgs:[['أنت','أرسلت لكِ عرض الفريق لاجتماع الغد.',1],['منى','وصلني']]},
+   {t:'record',title:'سجل الإرسال',rows:[['الملف','عرض المشاريع السابقة – للفريق (النسخة 2)'],['أُرسل إلى','منى'],['الحالة','تم الاستلام']]},
+   {t:'note',title:'ملاحظة في مفكرتك',body:'الاجتماع غدًا الساعة 11. منى لم تقل إنها راجعت العرض أو وافقت عليه.'}
+  ],
+  q:'ماذا تفعل قبل أن تعتبر المهمة منتهية؟',
+  opts:[
+   {t:'أبلغ الفريق أن العرض جاهز للاجتماع؛ فمنى أكدت أنه وصلها.',s:0,fb:'«وصلني» تعني أن العرض وصل فقط. لا تعني أن منى راجعته أو وافقت عليه.'},
+   {t:'أسأل منى: هل العرض مناسب؟ ومن يعتمد النسخة النهائية؟',s:2,fb:'ميّزت بين استلام العرض ومراجعته واعتماده، وطلبت التحقق قبل إغلاق المهمة.'},
+   {t:'أرسل لمنى ملخصًا لمحتوى العرض، وأنتظر ملاحظاتها عليه.',s:1,fb:'خطوة مفيدة، لكنك لم تسأل صراحة: هل العرض مناسب؟ ومن يعتمده؟'}
+  ],
+  fq:'ما الوصف الأدق لحالة المهمة الآن؟',
+  fopts:['العرض أُرسل، ونحتاج تأكيدًا آخر على أنه وصل.','العرض أُرسل واستُلم، ولم تتأكد مراجعته أو اعتماده.','العرض وصل؛ إذن المراجعة انتهت ما لم يصل اعتراض.'],fkey:1,
+  fwhy:'الوصول مؤكد فعلًا، فلا داعي لتأكيد ثانٍ. ولم يثبت إتمام المراجعة أو الاعتماد، فلا يصح اعتبار الصمت موافقة.',
+  tip:'سجّل أن العرض وصل، واطلب تأكيد مناسبته واعتماده قبل أن تغلق المهمة.'}
+ ]
+},
+{
+ title:'غرفة القرار',
+ sub:'اليوم الثاني • 6 محطات',
+ role:'هالة — مديرة فريق المشاريع في مدار',
+ hook:'تاريخان مختلفان للتسليم… وعميل ينتظر الرد.',
+ story:'اليوم قضية جديدة في مدار، لا علاقة لها بمهمة الأمس. هذه المرة تؤدي دور هالة، مديرة فريق المشاريع. العميل هشام تعاقد معنا على تنفيذ مشروع لشركته، ويقول إن التسليم تأخر عن الموعد الذي كان يتوقعه، ويطلب مراجعة العقد. عند مراجعة الملفات، تلاحظ أن فريق المبيعات سجّل موعد التسليم يوم الثلاثاء، وفريق العمليات سجّله يوم الأربعاء، ولا توجد في الملف وثيقة تثبت أي الموعدين هو المعتمد. هشام ينتظر ردًا، والمدير العام أ. سامح ينتظر قرارًا، وكريم من فريق العمليات يضغط لإعلان موعد سريع.',
+ problem:'تاريخان مختلفان للتسليم في سجلين داخليين، ولا توجد وثيقة تحسم أيهما المعتمد.',
+ mission:'مراجعة الأدلة، والسؤال عن مصدر الاعتماد، والتعامل مع الضغط بهدوء، وكتابة رسالة مناسبة لكل طرف، وإدارة حوار صعب، ثم رفع طلب قرار واضح للمدير العام.',
+ risk:'تأكيد موعد أو الوعد بتعويض قبل أن يعتمده صاحب الصلاحية يُلزم الشركة بشيء قد لا تستطيع الوفاء به.',
+ files:['رسالة هشام','سجل المبيعات','تقرير العمليات','ملف العقد','محضر الاجتماع'],
+ cast:[['هالة (دورك)','مديرة فريق المشاريع'],['هشام','العميل، مدير التسويق في شركته'],['أ. سامح','المدير العام وصاحب صلاحية الاعتماد'],['كريم','زميل في فريق العمليات']],
+ stations:[
+ {title:'مراجعة الأدلة',place:'مكتبك',who:'ملف القضية',
+  situation:'أمامك ملف القضية. سجل المبيعات يقول إن التسليم يوم الثلاثاء، وتقرير العمليات يقول الأربعاء. وقبل أي حديث مع أي طرف، عليك أن تحدد طريقة التعامل مع هذا الاختلاف.',
+  chips:['المبيعات: الثلاثاء','العمليات: الأربعاء','لا توجد وثيقة اعتماد'],
+  docs:[
+   {t:'email',title:'رسالة هشام',meta:[['من','هشام – العميل'],['إلى','فريق المشاريع في مدار'],['الموضوع','تأخر تسليم المشروع']],body:'تأخر تسليم المشروع عن الموعد الذي كنا نتوقعه. نطلب مراجعة بنود العقد.'},
+   {t:'record',title:'سجل المبيعات',rows:[['موعد التسليم المسجل','الثلاثاء'],['مرجع الاعتماد','غير موجود']]},
+   {t:'record',title:'تقرير العمليات',rows:[['موعد التسليم المسجل','الأربعاء'],['مرجع الاعتماد','غير موجود']]},
+   {t:'note',title:'ملف العقد',body:'لا يوجد في ملف العقد أي موافقة مكتوبة على تغيير موعد التسليم.'}
+  ],
+  q:'ما الطريقة الأنسب للتعامل مع اختلاف التاريخين؟',
+  opts:[
+   {t:'أطلب من المبيعات تفسير الاختلاف؛ لأنهم سجلوا التاريخ الأول.',s:1,fb:'طلب التفسير مفيد، لكن رأي فريق واحد لا يحسم أي موعد هو المعتمد.'},
+   {t:'أعتمد الأربعاء مؤقتًا؛ لأنه التاريخ الأبعد والأكثر أمانًا.',s:0,fb:'كون التاريخ أبعد لا يجعله معتمدًا. هذا القرار يحوّل تخمينًا إلى التزام.'},
+   {t:'أوثّق أن التاريخين مختلفان، وأحدد الوثيقة التي تحسم الاعتماد.',s:2,fb:'هذا القرار يوثّق ما ثبت فعلًا، وهو أن السجلين مختلفان، ولا يحوّل أي تاريخ إلى التزام.'}
+  ],
+  fq:'أي ملخص يصف ما نعرفه دون أن يضيف افتراضًا؟',
+  fopts:['الثلاثاء هو المرجع إلى أن يثبت اعتماد موعد آخر.','السجلان مختلفان، ولم يثبت أي التاريخين هو المعتمد.','الأربعاء هو المرجع المؤقت؛ لأنه التاريخ الأحوط.'],fkey:1,
+  fwhy:'الملخص الصحيح يقول ما في المستندات فقط. الملخصان الآخران يرجحان تاريخًا دون دليل.',
+  tip:'توثيق التاريخين كما هما، ثم طلب الوثيقة التي تحسم الاعتماد.'},
+
+ {title:'الاستماع والتحقق',place:'اجتماع قصير',who:'المبيعات والعمليات',
+  situation:'اجتمعت مع زميل من المبيعات ومع كريم من العمليات. كل منهما متمسك بالتاريخ المسجل عنده، ولم يقدم أي منهما وثيقة اعتماد.',
+  chips:['الثلاثاء / الأربعاء','مصدر الاعتماد غير معروف'],
+  docs:[
+   {t:'chat',title:'ما قيل في الاجتماع',msgs:[['زميل المبيعات','التاريخ المسجل عندنا هو الثلاثاء.'],['كريم – العمليات','وتقريرنا فيه الأربعاء.']]},
+   {t:'note',title:'سجل الاعتمادات',body:'لم تصل أي وثيقة جديدة تثبت اعتماد أي من التاريخين.'}
+  ],
+  q:'ما السؤال الذي يكشف مصدر الاعتماد دون أن يلوم أحدًا؟',
+  opts:[
+   {t:'ما الوثيقة التي اعتمدت الموعد، ومن يملك صلاحية اعتماده؟',s:2,fb:'هذا السؤال يطلب مرجعًا يمكن التحقق منه، ويحدد من يملك الصلاحية، دون أن يلوم أحدًا.'},
+   {t:'هل غيرت العمليات الموعد لأنها لم تراجع بيانات المبيعات؟',s:0,fb:'هذا السؤال يفترض سببًا للتغيير دون دليل، ويلمّح باللوم.'},
+   {t:'أي التاريخين ترونه أقرب للتنفيذ الفعلي الآن؟',s:1,fb:'سؤال مفيد للتخطيط، لكنه لا يحدد الموعد المعتمد.'}
+  ],
+  fq:'أي مستند يمكنه أن يحسم موعد الالتزام؟',
+  fopts:['محضر تنسيق يذكر تاريخًا مقترحًا لم يُعتمد.','تقرير عمليات أحدث يكرر التاريخ نفسه.','موافقة مكتوبة على الموعد من صاحب الصلاحية.'],fkey:2,
+  fwhy:'التاريخ المقترح ليس معتمدًا، وتكرار التاريخ في تقرير آخر لا يجعله معتمدًا. الذي يحسم هو موافقة مكتوبة ممن يملك الصلاحية.',
+  tip:'السؤال عن وثيقة الاعتماد ومن يملكها، وتجنب الأسئلة التي تفترض سببًا أو تلمّح باللوم.'},
+
+ {title:'تنظيم الاستجابة والحزم',place:'محادثة العمل',who:'كريم، فريق العمليات',
+  situation:'يريد كريم الرد على العميل بسرعة، ويطلب إبلاغ هشام الآن بأن التسليم يوم الأربعاء، دون أن يقدم أي وثيقة تثبت أن الأربعاء معتمد.',
+  chips:['ضغط لإعلان موعد','لا يوجد اعتماد جديد'],
+  docs:[
+   {t:'chat',title:'رسالة كريم',msgs:[['كريم','بلّغوا هشام أن التسليم الأربعاء، وننتهي من الموضوع. هشام لن ينتظر أكثر من ذلك.']]},
+   {t:'note',title:'سجل الاعتمادات',body:'لم تصل أي موافقة جديدة على موعد التسليم.'},
+   {t:'email',title:'رسالة أ. سامح',meta:[['من','أ. سامح – المدير العام'],['إلى','إدارة فريق المشاريع'],['الموضوع','قضية هشام']],body:'أحتاج تحديثًا عن وضع هشام اليوم.'}
+  ],
+  q:'ما الرد الأنسب على كريم، بحزم ومع الحفاظ على التعاون؟',
+  opts:[
+   {t:'أؤكد الأربعاء لهشام الآن، ثم أطلب الاعتماد بعد ذلك.',s:0,crit:true,fb:'هذا القرار يعطي العميل وعدًا لم يُعتمد. إذا اعتُمد تاريخ مختلف، فقد يصعب على الشركة الوفاء بهذا الوعد. لذلك هو قرار عالي المخاطر.'},
+   {t:'أقدّر حاجتنا لرد سريع، لكن لن نؤكد موعدًا قبل اعتماده.',s:2,fb:'هذا الرد يحترم قلق كريم، ويضع الحد بوضوح: لا موعد قبل الاعتماد.'},
+   {t:'أطلب من كريم أن ينتظر حتى أراجع الملف، ثم أعود إليه.',s:1,fb:'الرد هادئ، لكنه لا يوضح سبب عدم تأكيد الموعد أو حدود صلاحية الاعتماد.'}
+  ],
+  fq:'ما الرسالة المناسبة لهشام في هذه اللحظة؟',
+  fopts:['نراجع موعد التسليم الآن، وسنرسل لك تحديثًا بعد تأكيده.','الأربعاء هو الموعد المتوقع، ونعتبره مؤكدًا من جهتنا.','سنتواصل معك بعد انتهاء المراجعة الداخلية كاملة.'],fkey:0,
+  fwhy:'الرسالة الصحيحة تخبر هشام بما يحدث الآن دون وعد بموعد تسليم غير معتمد. الثانية تؤكد موعدًا غير معتمد، والثالثة تؤجل التحديث المفيد عن الحالة الحالية.',
+  tip:'تقدير الضغط، مع حد واضح: لا نؤكد موعدًا قبل اعتماده من صاحب الصلاحية.'},
+
+ {title:'التواصل مع الأطراف',place:'بريدك الإلكتروني',who:'هشام • أ. سامح • الفريق',
+  situation:'حان وقت مراسلة ثلاثة أطراف. لكل طرف احتياج مختلف، لكن الوقائع واحدة.',
+  chips:['الوقائع واحدة','الاحتياج مختلف لكل طرف'],
+  docs:[
+   {t:'record',title:'ماذا يحتاج كل طرف؟',rows:[['هشام (العميل)','أن يعرف ماذا يحدث في طلبه، وما الذي نتحقق منه'],['أ. سامح (المدير العام)','معلومات واضحة ليتخذ قرارًا بشأن الموعد'],['الفريق الداخلي','أن يعرف ما المطلوب منه لمراجعة مصدر كل تاريخ']]},
+   {t:'note',title:'تنبيه',body:'تفاصيل السجلين الداخليين (المبيعات والعمليات) معلومات داخلية لا تُرسل للعميل.'}
+  ],
+  q:'ما الطريقة الأنسب لكتابة الرسائل الثلاث؟',
+  opts:[
+   {t:'أكتب ملخصًا واحدًا للجميع، وأضيف التفاصيل لمن يطلبها.',s:1,fb:'الوقائع محفوظة، لكن رسالة واحدة لا تلبي احتياج كل طرف من البداية.'},
+   {t:'أطمئن هشام بأننا سنعوضه، ثم أعرض الأمر على الإدارة.',s:0,crit:true,fb:'هذا وعد بتعويض لم يعتمده أحد، وهو التزام خارج حدود صلاحيتك. لذلك هو قرار عالي المخاطر.'},
+   {t:'أكتب لكل طرف ما يحتاجه، والوقائع واحدة في الثلاث.',s:2,fb:'الغرض والتفاصيل تتغير حسب كل طرف، والوقائع تبقى كما هي.'}
+  ],
+  fq:'أي توزيع للرسائل يناسب كل طرف ويحمي المعلومات الداخلية؟',
+  fopts:['بريد واحد للأطراف الثلاثة فيه تفاصيل السجلين الداخليين.','تحديث رسمي لهشام، وطلب قرار لأ. سامح، وتنسيق داخلي للفريق.','مكالمة لهشام بموعد مبدئي، ثم إبلاغ أ. سامح والفريق بالبريد.'],fkey:1,
+  fwhy:'الخيار الصحيح يعطي كل طرف ما يحتاجه بالقناة المناسبة. الأول يكشف تفاصيل داخلية للعميل، والثالث يعطيه موعدًا غير معتمد.',
+  tip:'لهشام تحديث، ولأ. سامح طلب قرار، وللفريق طلب تنسيق، والوقائع واحدة في الرسائل الثلاث.'},
+
+ {title:'إدارة الحوار',place:'بعد اجتماع المتابعة',who:'كريم، فريق العمليات',
+  situation:'في اجتماع المتابعة مع أ. سامح، قال كريم أمام الجميع إن الأربعاء هو الموعد النهائي. سأله أ. سامح عن المصدر، فلم يقدم وثيقة، وانتهى الاجتماع دون حسم. الآن حان وقت حديث على انفراد مع كريم.',
+  chips:['ما حدث موثق في المحضر','لا نعرف لماذا قال ذلك'],
+  docs:[
+   {t:'record',title:'محضر الاجتماع',rows:[['ماذا قيل','قال كريم إن الأربعاء هو الموعد النهائي'],['ماذا حدث بعدها','طلب أ. سامح المصدر، ولم يقدم كريم وثيقة'],['النتيجة','انتهى الاجتماع والموعد لم يُحسم']]},
+   {t:'note',title:'تنبيه',body:'لا يوضح المحضر سبب اختيار كريم ليوم الأربعاء أو المستند الذي استند إليه.'}
+  ],
+  q:'ما البداية الأنسب للحديث مع كريم؟',
+  opts:[
+   {t:'أذكّره بأهمية دقة المواعيد، وأطلب مراجعة تقاريره مستقبلًا.',s:1,fb:'نصيحة عامة قد تفيد، لكنها لا تتناول ما حدث ولا مصدر التاريخ مباشرة.'},
+   {t:'أصف ما قاله في الاجتماع وما ترتب عليه، ثم أسأله عن مصدره.',s:2,fb:'هذه البداية تصف الموقف والسلوك والأثر كما حدثت، ثم تسأل للتحقق. هذا هو نموذج SBI.'},
+   {t:'أطلب منه أن يصحح الموعد أمام الفريق بتاريخ المبيعات.',s:0,fb:'هذا الطلب يفترض أن تاريخ المبيعات هو الصحيح دون دليل، وقد يضع كريم في موقف محرج أمام الفريق.'}
+  ],
+  fq:'بعد وصف ما حدث، ما سؤال المتابعة الأنسب؟',
+  fopts:['لماذا لم تتأكد من معلوماتك قبل الاجتماع؟','هل توافق على أن العمليات هي سبب التأخير؟','ما مصدرك عندما ذكرت أن الأربعاء موعد نهائي؟'],fkey:2,
+  fwhy:'السؤال الصحيح يطلب معلومة. السؤال الأول يحمل لومًا، والثاني يطلب من كريم أن يوافق على اتهام.',
+  tip:'صياغة مقترحة: «في اجتماع اليوم ذكرتَ أن الأربعاء موعد نهائي، وعندما طلب المدير مصدر التأكيد لم تقدم وثيقة، وانتهى الاجتماع دون حسم الموعد. ما المصدر الذي استندت إليه؟»'},
+
+ {title:'القرار والتوثيق',place:'رسالة للمدير العام',who:'أ. سامح، المدير العام',
+  situation:'انتهت المراجعة، ولم تظهر أي وثيقة تعتمد أي موعد. حان وقت إرسال ملخص لأ. سامح يوضح الوضع وما يحتاج إلى قرار منه.',
+  chips:['الموعد المعتمد غير محسوم','صلاحية الاعتماد ليست لديك'],
+  docs:[
+   {t:'record',title:'ملف القرار',rows:[['وثيقة اعتماد','لم تصل'],['التاريخان','الثلاثاء (المبيعات) والأربعاء (العمليات)']]},
+   {t:'note',title:'حدود صلاحيتك',body:'اعتماد موعد التسليم أو أي تعويض ليس من صلاحيتك. صاحب الصلاحية هو أ. سامح.'}
+  ],
+  q:'ما التوصية الأنسب لرفعها إلى أ. سامح؟',
+  opts:[
+   {t:'أعرض التعارض، وأطلب منه حسم الموعد وتحديد مسؤول المتابعة.',s:2,fb:'هذه التوصية تطلب قرارًا واضحًا من صاحب الصلاحية، دون ذكر موعد أو مسؤول غير معتمد.'},
+   {t:'أرفع الأربعاء موعدًا معتمدًا؛ لأنه يمنح العمليات وقتًا أطول.',s:0,crit:true,fb:'الوقت الأطول للتنفيذ لا يجعل الموعد معتمدًا، واعتماده ليس من صلاحيتك. لذلك هو قرار عالي المخاطر.'},
+   {t:'أعرض التعارض، وأقترح الانتظار حتى تكتمل المراجعة.',s:1,fb:'التوصية تتجنب اعتماد تاريخ غير مؤكد، لكنها لا تحدد القرار المطلوب ولا الخطوة التالية.'}
+  ],
+  fq:'أي سجل قرار يوضح الخطوة التالية دون أن يضيف مسؤولًا أو موعدًا غير معتمد؟',
+  fopts:['التاريخان متعارضان؛ نطلب من صاحب الصلاحية حسم الموعد والمسؤول.','التاريخان متعارضان؛ نكلف العمليات بالموعد الأبعد ونبلغ الإدارة.','التاريخان متعارضان؛ نعتمد سجل المبيعات حتى يصل ما يخالفه.'],fkey:0,
+  fwhy:'السجل الصحيح يترك الحسم لصاحب الصلاحية. السجلان الآخران يعتمدان تاريخًا دون موافقة صاحب الصلاحية.',
+  tip:'عرض التعارض كما هو، وطلب حسم الموعد والمسؤول من صاحب الصلاحية، وتسجيل ما لم يُعتمد بعد.'}
+ ]
+}];
+const SKILLS=[
+ ['تحليل الأدلة',[[0,0],[1,0]],'الوقائع والتفسيرات'],
+ ['الاستماع والتحقق',[[0,1],[1,1]],'الاستماع الفعّال'],
+ ['ترتيب الأولويات',[[0,2]],'التواصل الحازم'],
+ ['تنظيم الاستجابة والحزم',[[1,2]],'تنظيم الاستجابة'],
+ ['التواصل مع الأطراف',[[1,3]],'التواصل مع مختلف الأطراف'],
+ ['إدارة الحوار',[[1,4]],'المحادثات الصعبة ونموذج SBI'],
+ ['التوثيق وإغلاق التواصل',[[0,3],[1,5]],'سجل التسليم وتوثيق الاتفاقات']
+];
+
+const KEY='madar_challenge_r11_1';
+const LEVELS=[[85,'مستوى متقدم','85 فأكثر','قرارات مبنية على الأدلة في معظم مواقف المحاكاة. راجع سجل القرارات للتعرف إلى جوانب التطوير.'],[65,'مستوى متمكن','من 65 إلى 84','أساس جيد في اتخاذ القرار، مع فرص محددة للتحسين في بعض المهارات.'],[0,'مستوى قيد التطوير','أقل من 65','عدد من المهارات يحتاج إلى تدريب إضافي؛ البداية من أولويات التطوير في هذا التقرير.']];
+const $=s=>document.querySelector(s);
+const APP=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({name:'',logs:[[],[]],pending:null,seen:{},brief:[false,false],intro:0});
+let S=blank();
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&typeof t.name==='string'&&Array.isArray(t.logs)&&t.logs.length===2)S=Object.assign(blank(),t,{intro:t.intro??(t.name?2:0)})}catch(e){}
+let storageWarningShown=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!storageWarningShown){storageWarningShown=true;alert('تعذر حفظ تقدمك. يمكنك متابعة المحاكاة الآن، لكن إغلاق الصفحة قد يؤدي إلى فقدان قراراتك.');}}};
+let d=0,g=0;
+const ST=(i,j)=>DAYS[i].stations[j];
+const N=i=>DAYS[i].stations.length;
+const done=i=>S.logs[i].length===N(i);
+const lossOf=l=>l.dl+l.el;
+const lost=()=>S.logs.flat().reduce((a,l)=>a+lossOf(l),0);
+const bal=()=>100-lost();
+const kept=i=>S.logs[i].reduce((a,l)=>a+10-lossOf(l),0);
+const decLoss=o=>o.crit?7:o.s===2?0:o.s===1?3:5;
+const best=n=>n.opts.findIndex(o=>o.s===2);
+const B=(t,f,dis=false,cls='primary')=>`<button class="btn ${cls}" onclick="${f}" ${dis?'disabled':''}>${t}</button>`;
+function show(h){APP.innerHTML=h;window.scrollTo(0,0);const hb=$('#hbal');hb.hidden=!S.name;$('#hbalN').textContent=bal()}
+const init=n=>esc(n.trim().charAt(0));
+
+/* ---------- shared blocks ---------- */
+function meter(){const b=bal(),c=b>=75?'':b>=45?'mid':'low';return `<section class="meter" aria-label="رصيد النقاط"><div class="m-top"><div><span class="m-lab">رصيدك الآن</span><b class="m-num">${b}<small> / 100</small></b></div><div class="m-facts"><span>محطات مكتملة <b><bdi dir="ltr">${S.logs.flat().length} / 10</bdi></b></span><span>نقاط خسرتها <b>${lost()}</b></span><span>قرارات عالية المخاطر <b>${S.logs.flat().filter(l=>l.crit).length}</b></span></div></div><div class="m-bar ${c}" role="progressbar" aria-valuenow="${b}" aria-valuemin="0" aria-valuemax="100"><span style="width:${b}%"></span></div></section>`}
+
+function storyCard(){return `<section class="card"><div class="tag">القصة</div><h2>أهلًا بك في مدار</h2>
+<p><b>مدار</b> شركة متوسطة الحجم تقدم خدمات إعداد المشروعات وتنفيذها لعملاء من الشركات. فيها ثلاثة فرق تعمل معًا كل يوم: فريق يتفق مع العملاء، وفريق ينفذ، وفريق ينسق بين الجميع.</p>
+<p>في الشهور الأخيرة زاد عدد العملاء، فزادت معهم الاجتماعات والرسائل السريعة. واستمر العمل، لكن المشكلات بدأت تظهر من أماكن غير متوقعة: رسالة من سطر واحد فهمها كل شخص بطريقة، وموعد تسليم مسجل بتاريخين، وكلمة «وصلني» اعتبرها أحدهم موافقة.</p>
+<p>تركز هذه المحاكاة على تحديات التواصل بين الفرق: فهم المطلوب قبل التنفيذ، والتحقق قبل الالتزام، وتوثيق ما تم الاتفاق عليه. دورك هو تطبيق هذه المهارات في مواقف العمل.</p>
+<div class="grid3"><div class="dept"><h3>المبيعات</h3>تتفق مع العملاء وتسجل مواعيد التسليم المتفق عليها.</div><div class="dept"><h3>العمليات</h3>تتابع تنفيذ المشروعات وتكتب تقارير العمل.</div><div class="dept"><h3>تنسيق المشاريع</h3>ينظم التكليفات والاجتماعات ويتابع بين الفرق.</div></div>
+<div class="note warn"><b>مدار شركة افتراضية.</b> الأسماء والمواقف كلها مؤلفة للتدريب، ولا تمثل أي شركة أو أشخاص حقيقيين.</div></section>`}
+
+function rolesCard(){return `<section class="card"><div class="tag">دورك</div><h2>يومان… ودوران مختلفان</h2><div class="grid">${DAYS.map((c,i)=>`<div class="role"><span class="pill">اليوم ${i+1}</span><h3 style="margin-top:8px">${c.title}</h3><p style="margin:0">${c.hook}</p><span class="k">دورك</span>${c.role}<span class="k">المشكلة</span>${c.problem}<span class="k">المطلوب منك</span>${c.mission}</div>`).join('')}</div></section>`}
+
+function glossCard(){return `<section class="card"><div class="tag">كلمات ستقابلها</div><h2>قبل أن تبدأ: أربع كلمات مهمة</h2>
+<div class="term"><b>الاستلام</b><span>أن يصل الملف أو الرسالة. كلمة «وصلني» تعني الاستلام فقط، ولا تعني الموافقة.</span></div>
+<div class="term"><b>الاعتماد</b><span>موافقة رسمية، مكتوبة في الغالب، من الشخص الذي يملك القرار.</span></div>
+<div class="term"><b>صاحب الصلاحية</b><span>الشخص الذي يحق له أن يقرر: يعتمد موعدًا، أو يحدد أولوية، أو يوافق على تعويض.</span></div>
+<div class="term"><b>المستندات</b><span>الرسائل والسجلات والملاحظات التي تظهر لك في كل موقف. هي دليلك الوحيد على ما حدث فعلًا، فاقرأها قبل أن تقرر.</span></div></section>`}
+
+function stepsCard(){return `<section class="card"><div class="tag">طريقة اللعب</div><h2>كيف تلعب؟ ست خطوات في كل محطة</h2><div class="steps">
+<div><i>1</i><strong>اقرأ الموقف</strong><span>اعرف أين أنت، ومع من تتعامل، وما الذي يحدث.</span></div>
+<div><i>2</i><strong>افتح كل المستندات</strong><span>اضغط على كل مستند لتقرأه. لن تتمكن من تأكيد القرار قبل فتحها جميعًا.</span></div>
+<div><i>3</i><strong>اختر قرارك</strong><span>اقرأ الخيارات الثلاثة كاملة، ثم افتح القائمة واختر رقم التصرف المناسب، ثم اضغط «تأكيد القرار». لا يمكنك تغييره بعد التأكيد.</span></div>
+<div><i>4</i><strong>أجب عن سؤال المتابعة</strong><span>سؤال قصير عن الدليل أو الخطوة التالية. اقرأ الخيارات كاملة واختر رقم الإجابة من القائمة، ثم اضغط «تسليم المحطة».</span></div>
+<div><i>5</i><strong>راجع النتيجة</strong><span>تعرّف إلى سبب تقييم اختيارك، والخصم إن وُجد، والتصرف الأنسب في المواقف المشابهة.</span></div>
+<div><i>6</i><strong>انتقل للمحطة التالية</strong><span>أكمل 4 محطات في اليوم الأول، ثم 6 محطات في اليوم الثاني لتحصل على تقريرك النهائي.</span></div>
+</div><p class="muted" style="margin:12px 0 0">بعد تسجيل الاسم، تعتمد المحاكاة على الاختيارات فقط. المستجدات في المحطات التالية جزء ثابت من القصة؛ اختياراتك تؤثر في رصيدك وتقييمك، ولا تغيّر وقائع المستندات التالية.</p></section>`}
+
+function pointsCard(){return `<section class="card"><div class="tag">النقاط</div><h2>كيف تُحسب النقاط؟</h2>
+<div class="start100"><b>100</b><p>تبدأ المحاكاة برصيد <b>100 نقطة</b> لليومين معًا. لا توجد نقاط إضافية تكسبها؛ هدفك أن تحافظ على أكبر قدر من رصيدك حتى النهاية.</p></div>
+<p>يمكن أن يصل الخصم في المحطة الواحدة إلى <b>10 نقاط</b> بحسب نوع القرار وإجابة المتابعة. ويُحسب الخصم في خطوتين:</p>
+<h3>1) قرارك: حتى 7 نقاط</h3>
+<table class="ptable"><tr class="z"><td>0</td><td><b>القرار الأنسب</b> — لا تخسر شيئًا.</td></tr><tr class="m"><td>−3</td><td><b>قرار مقبول لكنه ناقص</b> — اتجاهك صحيح، لكن فاتتك خطوة مهمة.</td></tr><tr class="m"><td>−5</td><td><b>قرار غير مناسب</b> — قد يسبب سوء فهم أو مشكلة.</td></tr><tr class="h"><td>−7</td><td><b>قرار عالي المخاطر</b> — وعد أو التزام دون صلاحية أو دون اعتماد (مثل تأكيد موعد أو تعويض للعميل).</td></tr></table>
+<h3>2) سؤال المتابعة: 3 نقاط</h3>
+<table class="ptable"><tr class="z"><td>0</td><td><b>إجابة صحيحة</b> — لا تخسر شيئًا.</td></tr><tr class="m"><td>−3</td><td><b>إجابة خاطئة</b> — تخسر 3 نقاط إضافية.</td></tr></table>
+<h3>أمثلة سريعة</h3>
+<div class="ex"><div><b>قرار أنسب + إجابة صحيحة</b><div class="eq">100 − 0 − 0 = <em>100</em></div><span class="muted">حافظت على رصيدك كاملًا.</span></div><div><b>قرار ناقص + إجابة خاطئة</b><div class="eq">100 − 3 − 3 = <em>94</em></div><span class="muted">خسرت 6 نقاط في هذه المحطة.</span></div><div><b>قرار عالي المخاطر + إجابة خاطئة</b><div class="eq">100 − 7 − 3 = <em>90</em></div><span class="muted">أقصى ما تخسره في محطة واحدة: 10 نقاط.</span></div></div>
+<h3>مستوى الأداء في التقرير النهائي</h3><table class="ptable">${LEVELS.map((x,i)=>`<tr class="${['z','m','h'][i]}"><td style="font-size:15px;direction:rtl">${x[2]}</td><td><b>${x[1]}</b> — ${x[3]}</td></tr>`).join('')}</table>
+<div class="note">لكل محطة محاولة واحدة تُحسب في النقاط. حتى لو أخطأت تكمل الرحلة، وترى بعد كل محطة الإجابة الأنسب وسببها. لا يمكنك تعديل المحاولة المحتسبة. بعد إكمال كل يوم ومناقشة القرارات، يمكنك إعادة تطبيق محطاته للتدريب فقط دون تغيير رصيدك أو تقريرك.</div></section>`}
+
+/* ---------- home ---------- */
+function home(){
+ const cases=DAYS.map((c,i)=>{const locked=i===1&&!done(0);const label=done(i)?'عرض سجل المهمة':S.logs[i].length?'استكمال المهمة':'ابدأ المهمة';
+ return `<section class="card"><span class="pill">اليوم ${i+1}</span><h2 style="margin-top:8px">${c.title}</h2><p>${c.hook}</p><p class="muted">دورك: ${c.role} • ${N(i)} محطات</p><div class="progress"><span style="width:${S.logs[i].length/N(i)*100}%"></span></div><p class="muted">${done(i)?'اكتملت':locked?'تُفتح بعد إكمال اليوم الأول':'جاهزة'} • ${S.logs[i].length} / ${N(i)}</p>${B(label,`start(${i})`,locked)}${done(i)?B('تدرّب مرة أخرى',`practiceMenu(${i})`,false,''):''}</section>`}).join('');
+ if(!S.name){show(`<div class="welcome-short"><div class="hero"><div class="eyebrow">محاكاة تفاعلية • الاستماع أولًا</div><h1>مَدار | تحدي القرارات المهنية</h1><p>تولَّ دورًا مهنيًا داخل شركة مدار، واتخذ قراراتك في عشرة مواقف عبر يومين. تبدأ برصيد 100 نقطة، وهدفك الحفاظ على أكبر قدر منه.</p></div><section class="card"><h2>ابدأ رحلتك</h2><label class="lbl" for="name">اسمك الكامل</label><form onsubmit="event.preventDefault();login()"><input type="text" id="name" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد" required><p class="muted">يظهر اسمك في تقريرك الشخصي.</p><p class="err" id="err" role="alert"></p><button class="btn primary" type="submit">الدخول إلى مدار</button></form></section></div>`);return}
+ if(S.intro<2){intro(S.intro);return}
+ show(`<div class="hero"><div class="eyebrow">مَدار | تحدي القرارات المهنية</div><h1>أهلًا ${esc(S.name)}</h1><p>${done(1)?'أنهيت اليومين. تقريرك النهائي جاهز.':done(0)?'أنهيت اليوم الأول. غرفة القرار في انتظارك، وتبدأها برصيدك الحالي.':'تابع من حيث توقفت.'}</p></div>${meter()}<div class="grid">${cases}</div><div class="row">${S.logs.flat().length&&!done(1)?B('سجل قراراتي','decisionLog()',false,''):''}${done(1)?B('التقرير النهائي وسجل القرارات','report()'):''}</div><details class="card"><summary><b>القصة، وطريقة اللعب، والنقاط</b></summary>${storyCard()}${rolesCard()}${stepsCard()}${pointsCard()}</details>`)}
+function login(){if(S.name)return home();const n=$('#name').value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>80||!/\p{L}/u.test(n)){$('#err').textContent='اكتب اسمًا صحيحًا من حرفين على الأقل.';return}S.name=n;S.intro=0;save();intro(0)}
+function intro(i){if(!S.name)return home();if(S.intro>=2)return home();S.intro=i;save();show(`<div class="intro-nav"><span class="${i===0?'on':''}">1. الشركة ودورك</span><span class="${i===1?'on':''}">2. قواعد اللعب والنقاط</span><span>3. بداية المهمة</span></div>${i===0?storyCard()+rolesCard():stepsCard()+pointsCard()}<section class="card"><div class="row">${i===1?B('السابق','intro(0)',false,''):''}${B(i===0?'التالي: طريقة اللعب':'استلم المهمة الأولى',i===0?'intro(1)':'finishIntro()')}</div></section>`)}
+function finishIntro(){if(!S.name||S.intro!==1)return;S.intro=2;save();start(0)}
+
+/* ---------- dossier ---------- */
+function dossier(i){const c=DAYS[i];show(`<div class="hero"><div class="eyebrow">${c.sub}</div><h1>${c.title}</h1><p>${c.story}</p></div>${meter()}
+ <div class="grid3"><section class="card" style="margin:0"><div class="tag">دورك</div>${c.role}</section><section class="card" style="margin:0"><div class="tag">المشكلة</div>${c.problem}</section><section class="card" style="margin:0"><div class="tag">المطلوب منك</div>${c.mission}</section></div>
+ <section class="card"><h2>الشخصيات</h2><div class="cast">${c.cast.map(([n,r])=>`<div class="person"><span class="avatar">${init(n)}</span><div><b>${n}</b><span>${r}</span></div></div>`).join('')}</div>
+ <h3>ما الذي ستقرؤه في هذه المهمة؟</h3><div class="chips">${c.files.map(f=>`<span>${f}</span>`).join('')}</div><div class="note warn"><b>انتبه:</b> ${c.risk}</div>
+ ${i?`<div class="note">أنهيت اليوم الأول برصيد <b>${bal()} / 100</b>. تكمل به الآن. القضية جديدة، والمهارات هي نفسها.</div>`:''}</section>
+ ${i===0?glossCard():''}
+ <section class="card"><div class="row">${B('العودة للرئيسية','home()',false,'')}${B('ابدأ المحطة الأولى',`begin(${i})`)}</div></section>`)}
+function start(i){if(!S.name||S.intro<2||(i===1&&!done(0)))return;if(done(i)){if(done(1))report();else decisionLog(i);return}d=i;g=S.logs[i].length;S.brief[i]?gate():dossier(i)}
+function begin(i){if(!S.name||S.intro<2||(i===1&&!done(0))||done(i))return;S.brief[i]=true;save();d=i;g=S.logs[i].length;gate()}
+
+/* ---------- documents ---------- */
+const DT={email:'بريد',chat:'محادثة',folder:'مجلد',record:'سجل',note:'ملاحظة'};
+function docBody(x){switch(x.t){
+ case 'email':return `<div class="mail"><dl>${x.meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p>${esc(x.body)}</p></div>`;
+ case 'chat':return `<div class="chat">${x.msgs.map(([w,m,me])=>`<div class="msg ${me?'me':''}"><b>${esc(w)}</b>${esc(m)}</div>`).join('')}</div>`;
+ case 'folder':return `<ul class="files">${x.items.map(([n,s])=>`<li><span class="fi">PPT</span><div><b>${esc(n)}</b><span>${esc(s)}</span></div></li>`).join('')}</ul>`;
+ case 'record':return `<table class="rec">${x.rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`;
+ default:return `<p class="dnote">${esc(x.body)}</p>`}}
+
+/* ---------- station ---------- */
+function seenList(){return S.seen[d+':'+g]||[]}
+function gate(){
+ const n=ST(d,g),seen=seenList(),all=seen.length===n.docs.length;
+ const pend=S.pending&&S.pending.d===d&&S.pending.g===g?S.pending.choice:null;
+ const step=pend!==null?3:all?2:1;
+ const prev=g>0?S.logs[d][g-1]:null;
+ show(`<div class="row"><div>${B('الرئيسية','home()',false,'')}${S.logs.flat().length?B('سجل قراراتي','decisionLog()',false,''):''}</div><strong>اليوم ${d+1} • المحطة ${g+1} من ${N(d)}</strong></div>
+ <div class="timeline">${DAYS[d].stations.map((a,i)=>`<span class="${i===g?'cur':i<S.logs[d].length?'ok':''}">${i<S.logs[d].length?'✓ ':''}${i+1}. ${a.title}</span>`).join('')}</div>
+ ${meter()}
+ <div class="stepper" id="stepper"><div class="${step===1?'on':'done'}"><i>1</i>افتح المستندات: <span id="cnt">${seen.length}</span> من ${n.docs.length}</div><div class="${step===2?'on':step>2?'done':''}"><i>2</i>اختر قرارك</div><div class="${step===3?'on':''}"><i>3</i>أجب عن سؤال المتابعة</div></div>
+ <div class="grid"><section class="card"><div class="tag">${n.place} • ${n.who}</div><h2>${n.title}</h2><p>${n.situation}</p><div class="chips">${n.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+ <h3>المستندات</h3><p class="muted">اضغط على كل مستند لتقرأه.</p>
+ ${n.docs.map((x,i)=>`<details class="doc ${seen.includes(i)?'seen':''}" ontoggle="if(this.open&&this.isConnected)markDoc(${i})"><summary><span class="dt">${DT[x.t]}</span>${esc(x.title)}<span class="st"></span></summary><div class="dbody">${docBody(x)}</div></details>`).join('')}
+ ${prev?`<div class="note ${lossOf(prev)?'warn':''}"><b>المحطة السابقة:</b> ${lossOf(prev)?`خسرت ${lossOf(prev)} نقاط. ما زال بإمكانك أن تحافظ على باقي رصيدك.`:'لم تخسر أي نقطة. استمر بالطريقة نفسها: اقرأ قبل أن تقرر.'}</div>`:''}</section>
+ <section class="card panel">${pend===null?decisionPanel(n,all):followPanel(n,pend)}<p class="err" id="err" role="alert"></p></section></div>`)}
+function dropdown(id,arr,disabled=false){return `<ol class="option-texts" id="${id}Options" aria-label="نصوص الاختيارات كاملة">${arr.map((t,i)=>`<li><b>${i+1}</b><span>${esc(t)}</span></li>`).join('')}</ol><label class="lbl" for="${id}">اختر رقم الإجابة من القائمة المنسدلة</label><select id="${id}" ${disabled?'disabled':''} aria-describedby="${id}Options ${id}Preview" onchange="previewChoice('${id}')"><option value="">اختر إجابة واحدة</option>${arr.map((t,i)=>`<option value="${i}">الاختيار ${i+1}</option>`).join('')}</select><div id="${id}Preview" class="selected-preview muted" aria-live="polite">سيظهر اختيارك هنا كاملًا قبل التأكيد.</div>`}
+function previewChoice(id){const el=$('#'+id),prev=$('#'+id+'Preview'),items=document.querySelectorAll('#'+id+'Options li');items.forEach((x,i)=>x.classList.toggle('chosen',el.value!==''&&Number(el.value)===i));if(prev)prev.textContent=el.value===''?'سيظهر اختيارك هنا كاملًا قبل التأكيد.':items[Number(el.value)].querySelector('span').textContent;const err=$('#err');if(err)err.textContent=''}
+function decisionPanel(n,all){return `<div class="tag">الخطوة 2 • القرار</div><div class="stake">في هذه الخطوة قد تخسر حتى 7 نقاط.</div><h3>${n.q}</h3><p class="lock" id="lock" ${all?'hidden':''}>افتح كل المستندات أولًا لتتمكن من الاختيار.</p>${dropdown('dec',n.opts.map(o=>o.t),!all)}<p class="muted">بعد التأكيد لا يمكنك تغيير قرارك.</p><button class="btn primary" id="commitBtn" onclick="commit()" ${all?'':'disabled'}>تأكيد القرار</button>`}
+function followPanel(n,pend){return `<div class="tag">الخطوة 3 • سؤال المتابعة</div><div class="picked"><span class="muted">قرارك:</span><br><b>${esc(n.opts[pend].t)}</b></div>${n.reply?`<div class="reply"><b class="muted" style="display:block;font-size:13px">مستجد من منى:</b>${esc(n.reply)}</div>`:''}<div class="stake">في هذه الخطوة قد تخسر 3 نقاط.</div><h3>${esc(n.fq)}</h3>${dropdown('fu',n.fopts)}<p class="muted">بعد تسليم المحطة لا يمكن تعديل الإجابة.</p><button class="btn primary" onclick="submit()">تسليم المحطة</button>`}
+
+function markDoc(i){const k=d+':'+g;S.seen[k]=S.seen[k]||[];if(!S.seen[k].includes(i)){S.seen[k].push(i);save()}
+ document.querySelectorAll('details.doc')[i]?.classList.add('seen');
+ const n=ST(d,g),cnt=S.seen[k].length;const c=$('#cnt');if(c)c.textContent=cnt;
+ if(cnt===n.docs.length){if($('#dec'))$('#dec').disabled=false;const b=$('#commitBtn');if(b)b.disabled=false;const l=$('#lock');if(l)l.hidden=true;
+  const st=document.querySelectorAll('#stepper>div');if(st.length&&st[0].classList.contains('on')){st[0].className='done';st[1].className='on'}}}
+function commit(){const n=ST(d,g);if(!S.name||S.intro<2||!n||S.pending||S.logs[d].length!==g||seenList().length!==n.docs.length)return;const v=$('#dec');if(!v||v.value===''||!n.opts[Number(v.value)]){$('#err').textContent='اختر قرارًا أولًا.';return}S.pending={d,g,choice:Number(v.value)};save();gate()}
+function submit(){const n=ST(d,g),v=$('#fu');if(!S.name||!n||!S.pending||S.pending.d!==d||S.pending.g!==g||S.logs[d].length!==g)return;if(!v||v.value===''||!n.fopts[Number(v.value)]){$('#err').textContent='اختر إجابة أولًا.';return}const o=n.opts[S.pending.choice];S.logs[d].push({c:S.pending.choice,e:Number(v.value),dl:decLoss(o),el:Number(v.value)===n.fkey?0:3,crit:!!o.crit});S.pending=null;save();resultView(d,g,S.logs[d][g])}
+
+/* ---------- result ---------- */
+function verdict(o){return o.crit?'قرار عالي المخاطر':o.s===2?'القرار الأنسب':o.s===1?'قرار مقبول لكنه ناقص':'قرار غير مناسب'}
+function resultView(i,j,l){const n=ST(i,j),o=n.opts[l.c],loss=lossOf(l),bi=best(n),fOk=l.e===n.fkey;
+ const after=bal(),before=after+loss;
+ const head=loss===0?'أحسنت! لم تخسر أي نقطة':l.crit?'قرار عالي المخاطر':`خسرت ${loss} نقاط في هذه المحطة`;
+ const calc=
+  `<div class="calc"><div><span>رصيدك قبل المحطة</span><strong>${before}</strong></div><div class="op">−</div><div class="${l.dl?'minus':'zero'}"><span>القرار (${verdict(o)})</span><strong>${l.dl}</strong></div><div class="op">−</div><div class="${l.el?'minus':'zero'}"><span>سؤال المتابعة (${fOk?'صحيح':'خطأ'})</span><strong>${l.el}</strong></div><div class="op">=</div><div class="after"><span>رصيدك الآن</span><strong>${after}</strong></div></div>
+  <div class="lossbar" aria-hidden="true"><div class="keep" style="width:${after}%"></div><div class="lose" style="width:${loss}%"></div><div style="width:${100-before}%;background:#dce7ec"></div></div><p class="muted">اللون التركوازي: الرصيد المتبقي. الجزء المخطط: خصم هذه المحطة. الجزء الرمادي: الخصومات السابقة.</p>`;
+ let next='';
+ if(done(i)&&i===0)next=`<div class="note"><b>أنهيت اليوم الأول.</b> غرفة القرار متاحة الآن، وتبدأها برصيدك الحالي في اليوم الثاني.</div>`+B('ملخص اليوم الأول','daySummary()');
+ else if(done(i))next=B('عرض التقرير النهائي','report()');
+ else next=B('المحطة التالية',`start(${i})`);
+ show(`${meter()}<section class="card"><div class="tag">نتيجة المحطة • ${n.title}</div><h1>${head}</h1>${calc}
+ <div class="debrief">
+ <div><h3><i>1</i>ما تقييم قرارك؟</h3><p><b>قرارك:</b> ${esc(o.t)} <span class="pill">${verdict(o)}</span></p><div class="note ${l.crit?'bad':l.dl?'warn':''}" style="margin:6px 0 0">${esc(o.fb)}</div></div>
+ <div><h3><i>2</i>لماذا هذا هو الأنسب؟</h3>${l.c===bi?'<p class="ok-t">اخترت القرار الأنسب.</p>':`<p><b>القرار الأنسب:</b> ${esc(n.opts[bi].t)}</p><p class="muted" style="margin:0">${esc(n.opts[bi].fb)}</p>`}
+ <p style="margin-top:12px"><b>سؤال المتابعة:</b> ${esc(n.fq)}<br>إجابتك: ${esc(n.fopts[l.e])} — <span class="${fOk?'ok-t':'no-t'}">${fOk?'صحيحة':'غير صحيحة'}</span></p>${fOk?'':`<p><b>الإجابة الصحيحة:</b> ${esc(n.fopts[n.fkey])}</p>`}<p class="muted" style="margin:0">${esc(n.fwhy)}</p></div>
+ <div><h3><i>3</i>ماذا تفعل في المرة القادمة؟</h3><p style="margin:0">${esc(n.tip)}</p></div></div>
+ <p class="muted">سُجل قرارك في المحاولة الأساسية نهائيًا. يمكنك إعادة التطبيق للتدريب فقط بعد إكمال اليوم ومناقشة القرارات.</p><div class="row" style="justify-content:flex-start">${next}</div></section>`)}
+
+/* ---------- logs and summary ---------- */
+function logSections(only=null){let running=100;return [0,1].map(i=>{const entries=S.logs[i].map((l,j)=>{const n=ST(i,j),o=n.opts[l.c],b=running;running-=lossOf(l);return `<article class="log"><h3>${j+1}. ${n.title} <span class="pill">خصم ${lossOf(l)} نقاط</span></h3><p><b>رصيد المحطة:</b> قبل: <bdi dir="ltr">${b}/100</bdi>، بعد: <bdi dir="ltr">${running}/100</bdi></p><p><b>قرارك:</b> ${esc(o.t)} <span class="muted">(${verdict(o)})</span></p><p><b>التغذية الراجعة:</b> ${esc(o.fb)}</p><p><b>القرار الأنسب:</b> ${esc(n.opts[best(n)].t)}</p><p><b>سؤال المتابعة:</b> ${esc(n.fq)}<br><b>إجابتك:</b> ${esc(n.fopts[l.e])} — <span class="${l.e===n.fkey?'ok-t':'no-t'}">${l.e===n.fkey?'صحيحة':'غير صحيحة'}</span><br><b>الإجابة المرجعية:</b> ${esc(n.fopts[n.fkey])}</p><p class="muted">${esc(n.fwhy)}</p><p><b>الخصم:</b> القرار ${l.dl} • المتابعة ${l.el}${l.crit?' • قرار عالي المخاطر':''}</p><p class="muted"><b>توصية:</b> ${esc(n.tip)}</p></article>`}).join('');return only!==null&&only!==i?'':`<section class="card print-log"><h2>${DAYS[i].title} • ${S.logs[i].length} / ${N(i)}</h2>${entries||'<p>لم تبدأ هذه المهمة بعد.</p>'}</section>`}).join('')}
+function decisionLog(only=null){if(done(1)){report();return}show(`<div class="row">${B('الرئيسية','home()',false,'')}${B('استكمال الرحلة',`start(${done(0)?1:0})`)}</div><div class="hero"><div class="eyebrow">سجل القرارات حتى الآن</div><h1>${esc(S.name)}</h1><p>يمكنك مراجعة قراراتك المسجلة دون تعديل المحاولة المحتسبة. سيظهر السجل كاملًا ضمن التقرير النهائي.</p></div>${logSections(only)}`)}
+
+function daySummary(){if(!done(0)){start(0);return}const full=S.logs[0].map((l,j)=>lossOf(l)?null:ST(0,j).title).filter(Boolean);
+ show(`<div class="hero"><div class="eyebrow">اليوم الأول • اكتمل</div><h1>أنهيت مهمة التسليم</h1><p>غرفة القرار متاحة الآن، وتبدأها برصيدك الحالي في اليوم الثاني.</p></div>${meter()}
+ <section class="card"><div class="grid3"><div class="dept"><h3>${kept(0)} / 40</h3>نقاط حافظت عليها في اليوم الأول</div><div class="dept"><h3>${40-kept(0)}</h3>نقاط خسرتها في اليوم الأول</div><div class="dept"><h3>${bal()} / 100</h3>رصيدك عند بداية اليوم الثاني</div></div>
+ <h3 style="margin-top:16px">محطات لم تخسر فيها أي نقطة</h3><p>${full.join('، ')||'لا توجد. راجع سجل قراراتك قبل اليوم الثاني.'}</p>
+ <div class="row" style="justify-content:flex-start">${B('ابدأ غرفة القرار','start(1)')}${B('تدرّب مرة أخرى','practiceMenu(0)',false,'')}${B('سجل اليوم الأول','decisionLog(0)',false,'')}${B('الرئيسية','home()',false,'')}</div></section>`)}
+
+/* ---------- report ---------- */
+function report(){if(!done(0)||!done(1)){decisionLog();return}
+ const b=bal(),LV=LEVELS.find(x=>b>=x[0]),level=LV[1];
+ const sk=SKILLS.map(([name,refs,unit])=>{const earned=refs.reduce((a,[i,j])=>a+10-lossOf(S.logs[i][j]),0),max=refs.length*10;return{name,refs,unit,earned,max,p:earned/max}});
+ const strong=sk.filter(x=>x.p===1),mid=sk.filter(x=>x.p<1&&x.p>=.6),low=sk.filter(x=>x.p<.6).sort((a,c)=>a.p-c.p);
+ const list=(arr,empty)=>arr.length?arr.map(x=>`<p>• <b>${x.name}</b> — ${x.earned} / ${x.max}</p>`).join(''):`<p class="muted">${empty}</p>`;
+ const recs=[...low,...mid].slice(0,3);
+ show(`<div class="row"><div>${B('الرئيسية','home()',false,'')}</div>${B('طباعة التقرير الكامل / حفظ PDF','window.print()',false,'')}</div>
+ <div class="hero"><div class="eyebrow">التقرير النهائي</div><h1>${esc(S.name)}</h1><div class="award"><span class="medal">★</span><div><h2 style="margin:0">${level}</h2><p style="margin:0">رصيدك النهائي ${b} / 100 • ${LV[2]}</p><p style="margin:4px 0 0;opacity:.85">${LV[3]}</p></div></div></div>
+ ${meter()}
+ <section class="card"><h2>نتيجة اليومين</h2><div class="grid">${[0,1].map(i=>`<div class="dept"><h3>${kept(i)} / ${N(i)*10}</h3>${DAYS[i].title}</div>`).join('')}</div></section>
+ <section class="card"><h2>نتائجك في كل مهارة</h2>${sk.map(x=>`<div class="skill"><div class="row"><b>${x.name}</b><span>${x.earned} / ${x.max}</span></div><div class="progress"><span style="width:${x.p*100}%"></span></div></div>`).join('')}</section>
+ <div class="grid3"><section class="card" style="margin:0"><h2>نقاط القوة</h2>${list(strong,'لم تحافظ على كامل النقاط في أي مهارة.')}</section><section class="card" style="margin:0"><h2>جوانب التعزيز</h2>${list(mid,'لا توجد.')}</section><section class="card" style="margin:0"><h2>أولويات التطوير</h2>${list(low,'لا توجد.')}</section></div>
+ <section class="card"><h2>توصيات عملية</h2>${recs.length?recs.map(x=>`<h3>${x.name}</h3>${x.refs.filter(([i,j])=>lossOf(S.logs[i][j])).map(([i,j])=>`<p>${esc(ST(i,j).tip)}</p>`).join('')}<p class="muted">راجع: ${x.unit}</p>`).join(''):'<p>استمر في التحقق قبل أي التزام، وفي توثيق الاتفاقات.</p>'}
+ ${S.logs.flat().some(l=>l.crit)?'<div class="note bad"><b>أولوية إضافية:</b> اتخذت قرارًا عالي المخاطر مرة على الأقل. قبل أن تعد عميلًا بموعد أو تعويض، تأكد من الاعتماد ومن صاحب الصلاحية.</div>':''}
+ <p class="muted">هذه النتيجة مؤشر تدريبي على جودة اختياراتك في هذه المحاكاة فقط. لا تقيس أداءك الفعلي في العمل، ولا تُعد شهادة إتقان مهني.</p></section><section class="card report-top"><div class="tag">سجل القرارات</div><h2>مراجعة جميع المحطات العشر</h2><p>اختياراتك، والإجابات المرجعية، والخصومات والتوصيات ضمن التقرير نفسه.</p></section>${logSections()}<section class="card practice-only"><h2>إعادة التطبيق بعد المناقشة</h2><p>تدرّب على أي محطة دون تغيير رصيدك أو تقريرك الأصلي.</p>${B('تدرّب على اليوم الأول','practiceMenu(0)',false,'')}${B('تدرّب على اليوم الثاني','practiceMenu(1)',false,'')}</section>`)}
+
+
+/* Independent, unscored practice. No writes to S, save(), logs, pending or seen. */
+let P=null;
+function practiceMenu(i){if(!S.name||!done(i))return home();P=null;show(`<div class="hero"><div class="eyebrow">إعادة التطبيق • تدريب دون نقاط</div><h1>${DAYS[i].title}</h1><p>بعد مناقشة قراراتك، اختر المحطة التي تريد إعادة تطبيقها. لن تتغير نتيجة المحاولة الأساسية أو سجل قراراتك.</p></div><div class="practice-tag">رصيد المحاولة الأساسية محفوظ: ${bal()} / 100</div><section class="card"><h2>اختر محطة للتدريب</h2><div class="grid">${DAYS[i].stations.map((n,j)=>`<div class="role"><h3>${j+1}. ${n.title}</h3>${B('إعادة تطبيق المحطة',`practiceStart(${i},${j})`,false,'')}</div>`).join('')}</div>${B('العودة إلى المحاولة الأساسية','practiceExit()',false,'')}</section>`)}
+function practiceExit(){P=null;if(done(1))report();else home()}
+function practiceStart(i,j){if(!S.name||!done(i)||!ST(i,j))return;P={i,j,choice:null,seen:[]};practiceGate()}
+function practiceGate(){if(!P||!done(P.i))return practiceExit();const n=ST(P.i,P.j),all=P.seen.length===n.docs.length,first=P.choice===null;show(`<div class="row">${B('العودة إلى محطات التدريب',`practiceMenu(${P.i})`,false,'')}${B('إنهاء التدريب','practiceExit()',false,'')}</div><div class="practice-tag">تدريب دون نقاط • اليوم ${P.i+1} • المحطة ${P.j+1}</div><div class="grid"><section class="card"><div class="tag">${n.place} • ${n.who}</div><h2>${n.title}</h2><p>${n.situation}</p><h3>المستندات <span class="muted" id="pcnt">${P.seen.length} / ${n.docs.length}</span></h3>${n.docs.map((x,j)=>`<details class="doc ${P.seen.includes(j)?'seen':''}" ontoggle="if(this.open&&this.isConnected)practiceSeen(${j})"><summary><span class="dt">${DT[x.t]}</span>${esc(x.title)}<span class="st"></span></summary><div class="dbody">${docBody(x)}</div></details>`).join('')}</section><section class="card practice-card">${first?`<h3>${n.q}</h3><p class="lock" id="plock" ${all?'hidden':''}>افتح المستندات جميعًا قبل الاختيار.</p>${dropdown('pdec',n.opts.map(o=>o.t),!all)}<button class="btn primary" id="pcommit" onclick="practiceCommit()" ${all?'':'disabled'}>تأكيد القرار</button>`:`<div class="picked"><b>قرارك:</b> ${esc(n.opts[P.choice].t)}</div>${n.reply?`<div class="reply"><b>مستجد من منى:</b> ${esc(n.reply)}</div>`:''}<h3>${n.fq}</h3>${dropdown('pfu',n.fopts)}${B('عرض التغذية الراجعة','practiceSubmit()')}`}<p id="err" class="err" role="alert"></p></section></div>`)}
+function practiceSeen(j){if(!P)return;const n=ST(P.i,P.j);if(!n.docs[j])return;if(!P.seen.includes(j))P.seen.push(j);document.querySelectorAll('details.doc')[j]?.classList.add('seen');if($('#pcnt'))$('#pcnt').textContent=P.seen.length+' / '+n.docs.length;if(P.seen.length===n.docs.length){if($('#pdec'))$('#pdec').disabled=false;if($('#pcommit'))$('#pcommit').disabled=false;if($('#plock'))$('#plock').hidden=true}}
+function practiceCommit(){if(!P||P.choice!==null)return;const n=ST(P.i,P.j),v=$('#pdec');if(P.seen.length!==n.docs.length)return;if(!v||v.value===''||!n.opts[Number(v.value)]){if($('#err'))$('#err').textContent='اختر قرارًا أولًا.';return}P.choice=Number(v.value);practiceGate()}
+function practiceSubmit(){if(!P||P.choice===null)return;const n=ST(P.i,P.j),v=$('#pfu');if(!v||v.value===''||!n.fopts[Number(v.value)]){if($('#err'))$('#err').textContent='اختر إجابة أولًا.';return}const i=P.i,j=P.j,o=n.opts[P.choice],f=Number(v.value),bi=best(n);P=null;show(`<div class="hero"><div class="eyebrow">إعادة التطبيق • تدريب دون نقاط</div><h1>مراجعة ${n.title}</h1><p>لم تُحتسب أي نقاط ولم يتغير تقرير المحاولة الأساسية.</p></div><section class="card"><h2>قرارك: ${verdict(o)}</h2><p>${esc(o.t)}</p><div class="note">${esc(o.fb)}</div><h3>القرار الأنسب</h3><p>${esc(n.opts[bi].t)}</p><p class="muted">${esc(n.opts[bi].fb)}</p><h3>سؤال المتابعة</h3><p>${esc(n.fq)}</p><p>إجابتك: ${esc(n.fopts[f])} — <b class="${f===n.fkey?'ok-t':'no-t'}">${f===n.fkey?'صحيحة':'غير صحيحة'}</b></p><p>الإجابة المرجعية: ${esc(n.fopts[n.fkey])}</p><p>${esc(n.fwhy)}</p><div class="note"><b>في المرة القادمة:</b> ${esc(n.tip)}</div><div class="row">${B('إعادة تطبيق المحطة',`practiceStart(${i},${j})`,false,'')}${B('اختيار محطة أخرى',`practiceMenu(${i})`)}${B('العودة إلى المحاولة الأساسية','practiceExit()',false,'')}</div></section>`)}
+
+home();
+
+</script>
+</body>
+</html>
